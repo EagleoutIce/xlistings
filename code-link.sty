@@ -747,11 +747,15 @@
       { \tl_if_empty:nT {##1} { \str_set:Nx \l_tmpa_str { \c_backslash_str ##2 } } }
   }
 \exp_args:NV \__codelink_lst_um_define:n \c__codelink_um_str
+\str_const:Nx \c__codelink_nolig_str { \tl_to_str:n { \lst@nolig } }
+\cs_generate_variant:Nn \str_remove_all:Nn { NV }
 \cs_new_protected:Npn \__codelink_lst_output:
   {
     \bool_lazy_and:nnT { \g__codelink_words_bool } { ! \str_if_eq_p:Vn \lst@codelink { false } }
       {
         \str_set:Nx \l_tmpa_str { \tl_to_str:o { \the \lst@token } }
+        % listings puts \lst@nolig in front of a comma (T1 ligatures)
+        \str_remove_all:NV \l_tmpa_str \c__codelink_nolig_str
         \use:x
           {
             \exp_not:N \__codelink_lst_um:w \l_tmpa_str
@@ -760,7 +764,9 @@
         \__codelink_lst_lookup:
         \bool_if:NF \l__codelink_word_bool
           {
-            \bool_if:NT \g__codelink_afterbs_bool
+            % the TeX language of listings keeps the backslash of a control sequence as \lst@lastother
+            \bool_lazy_or:nnT { \g__codelink_afterbs_bool }
+              { \cs_if_exist_p:N \lstum@backslash && \cs_if_eq_p:NN \lst@lastother \lstum@backslash }
               {
                 \str_put_left:Nx \l_tmpa_str { \c_backslash_str }
                 \__codelink_lst_lookup:

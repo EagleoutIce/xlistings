@@ -1,0 +1,36 @@
+% Words are linked in front of characters that listings keeps from forming
+% ligatures (as the comma with T1), and control sequences of languages that
+% hand over the backslash separately.
+\input{regression-test}
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\lstloadlanguages{Python,[LaTeX]TeX}
+\usepackage{code-link}
+\lstset{basicstyle=\ttfamily,keywordstyle=}
+\RenewDocumentCommand\CodeLinkFormat{mmm}{\TYPE{LINK #1}#3}
+\begin{document}
+\OMIT
+\lstinline|x|
+\lstinline[language=Python]|x|
+\lstinline[language={[LaTeX]TeX}]|\section|\par
+\TIMO
+\START
+\CodeLinkAnchor{foo}
+\CodeLinkAnchor[command]{mycmd}\par
+\TYPE{--- no language}
+\lstinline|foo, foo;foo-foo<foo'foo`foo foo|\par
+\TYPE{--- Python}
+\lstinline[language=Python]|foo, foo|\par
+\TYPE{--- TeX}
+\lstinline[language={[LaTeX]TeX}]|\mycmd, foo|\par
+\TYPE{--- TeX, the word without a backslash is no command}
+\lstinline[language={[LaTeX]TeX}]|mycmd|\par
+\TYPE{--- TeX block}
+\begin{lstlisting}[language={[LaTeX]TeX}]
+\mycmd{foo, x}, \mycmd[foo=1]
+\end{lstlisting}
+\TYPE{--- TeX, known control sequence}
+\lstinline[language={[LaTeX]TeX}]|\section{\mycmd}|\par
+\OMIT
+\end{document}

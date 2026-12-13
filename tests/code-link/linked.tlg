@@ -1,0 +1,25 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+--- no language
+LINK cl:foo
+LINK cl:foo
+LINK cl:foo
+LINK cl:foo
+LINK cl:foo
+LINK cl:foo
+LINK cl:foo
+LINK cl:foo
+--- Python
+LINK cl:foo
+LINK cl:foo
+--- TeX
+LINK cl::bs:mycmd
+LINK cl:foo
+--- TeX, the word without a backslash is no command
+--- TeX block
+LINK cl::bs:mycmd
+LINK cl:foo
+LINK cl::bs:mycmd
+LINK cl:foo
+--- TeX, known control sequence
+LINK cl::bs:mycmd
