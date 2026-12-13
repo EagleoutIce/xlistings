@@ -432,15 +432,18 @@
 \bool_new:N \l__codelink_hook_bool   % set inside of the Output hook of listings
 \cs_new_protected:Npn \__codelink_ul_draw:N #1
   {
+    % the line is drawn first, so that it is behind the text
     \hbox_set:Nn \l__codelink_ul_out_box
       {
-        \box_use:N #1
-        \skip_horizontal:n { - \box_wd:N #1 }
+        \group_begin:
         \tl_if_empty:NF \l__codelink_ul_color_tl
           { \@ifpackageloaded { xcolor } { \exp_args:NV \color \l__codelink_ul_color_tl } { } }
         \vrule width \box_wd:N #1
           height \dim_eval:n { \g__codelink_ul_thick_tl - \g__codelink_ul_offset_tl }
           depth \dim_eval:n { \g__codelink_ul_offset_tl } \scan_stop:
+        \group_end:
+        \skip_horizontal:n { - \box_wd:N #1 }
+        \box_use:N #1
       }
     \box_set_dp:Nn \l__codelink_ul_out_box { \box_dp:N #1 }
     \box_use_drop:N \l__codelink_ul_out_box
